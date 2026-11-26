@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sliding Puzzle</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app">
+        <!-- Home Page -->
+        <div class="page" id="homePage">
+            <nav class="landing-nav" aria-label="Main navigation">
+                <a class="nav-brand" href="#" aria-label="Sliding Puzzle home">
+                    <i class="fas fa-puzzle-piece"></i>
+                    <span>Sliding Puzzle</span>
+                </a>
+                <button class="nav-play-btn" id="navPlayBtn" type="button">
+                    <i class="fas fa-play"></i>
+                    Play
+                </button>
+            </nav>
+            <main class="home-content">
+                <section class="landing-hero">
+                    <div class="logo-icon"><i class="fas fa-puzzle-piece"></i></div>
+                    <p class="landing-eyebrow">A picture-perfect brain challenge</p>
+                    <h1>Sliding Puzzle</h1>
+                    <p class="landing-description">
+                        Put the picture back together one move at a time. Slide tiles into the empty space,
+                        plan your route, and see how quickly you can solve the puzzle.
+                    </p>
+                    <div class="home-buttons">
+                        <button class="home-btn primary" id="playBtn">
+                            <i class="fas fa-play"></i> Choose a Difficulty
+                        </button>
+                        <button class="home-btn secondary" id="settingsBtn">
+                            <i class="fas fa-images"></i> Manage Images
+                        </button>
+                    </div>
+                    <p class="image-status" id="homeImageStatus">Default images ready</p>
+                </section>
+
+                <section class="landing-section" aria-labelledby="how-to-play-title">
+                    <div class="landing-section-heading">
+                        <p class="landing-eyebrow">Easy to learn, satisfying to master</p>
+                        <h2 id="how-to-play-title">How to play</h2>
+                    </div>
+                    <div class="landing-cards">
+                        <article class="landing-card">
+                            <span class="landing-card-icon"><i class="fas fa-th-large"></i></span>
+                            <h3>Pick your challenge</h3>
+                            <p>Choose a 3×3, 4×4, or 5×5 grid to match your mood and skill level.</p>
+                        </article>
+                        <article class="landing-card">
+                            <span class="landing-card-icon"><i class="fas fa-arrows-alt"></i></span>
+                            <h3>Slide to solve</h3>
+                            <p>Move neighboring tiles into the empty space until the full image is restored.</p>
+                        </article>
+                        <article class="landing-card">
+                            <span class="landing-card-icon"><i class="fas fa-trophy"></i></span>
+                            <h3>Beat your best</h3>
+                            <p>Track your moves and time, then try again to set a new personal best.</p>
+                        </article>
+                    </div>
+                </section>
+
+                <section class="landing-section offers-section" aria-labelledby="offers-title">
+                    <div class="landing-section-heading">
+                        <p class="landing-eyebrow">Make every round your own</p>
+                        <h2 id="offers-title">What the game offers</h2>
+                    </div>
+                    <ul class="offer-list">
+                        <li><i class="fas fa-image"></i><span>Play with built-in artwork or upload and crop your own images.</span></li>
+                        <li><i class="fas fa-layer-group"></i><span>Three grid sizes, from a quick warm-up to a tougher challenge.</span></li>
+                        <li><i class="fas fa-keyboard"></i><span>Use the mouse or keyboard arrow keys to move tiles.</span></li>
+                        <li><i class="fas fa-eye"></i><span>Open the reference image whenever you need a helpful hint.</span></li>
+                        <li><i class="fas fa-chart-line"></i><span>Keep an eye on your timer, move count, and saved best scores.</span></li>
+                    </ul>
+                    <button class="landing-bottom-cta" type="button" id="landingPlayBtn">
+                        Ready to play? Choose your difficulty <i class="fas fa-arrow-right"></i>
+                    </button>
+                </section>
+
+                <footer class="landing-footer">
+                    <p>A little focus. A few clever moves. One complete picture.</p>
+                </footer>
+            </main>
+        </div>
+
+        <!-- Level Selection Page -->
+        <div class="page hidden" id="levelPage">
+            <div class="page-header">
+                <button class="back-btn" id="levelBackBtn"><i class="fas fa-arrow-left"></i> Back</button>
+            </div>
+            <div class="level-content">
+                <div class="level-cards-container">
+                    <button class="level-card" type="button" data-difficulty="easy" aria-label="Start Easy puzzle">
+                        <div class="level-icon"><i class="fas fa-seedling"></i></div>
+                        <h3>Easy</h3>
+                        <p class="level-desc">Base tiles</p>
+                        <div class="level-preview">
+                            <div class="mini-grid mini-grid-3x3"></div>
+                        </div>
+                    </button>
+                    <button class="level-card" type="button" data-difficulty="medium" aria-label="Start Medium puzzle">
+                        <div class="level-icon"><i class="fas fa-fire"></i></div>
+                        <h3>Medium</h3>
+                        <p class="level-desc">2× subdivision</p>
+                        <div class="level-preview">
+                            <div class="mini-grid mini-grid-4x4"></div>
+                        </div>
+                    </button>
+                    <button class="level-card" type="button" data-difficulty="hard" aria-label="Start Hard puzzle">
+                        <div class="level-icon"><i class="fas fa-skull"></i></div>
+                        <h3>Hard</h3>
+                        <p class="level-desc">4× subdivision</p>
+                        <div class="level-preview">
+                            <div class="mini-grid mini-grid-5x5"></div>
+                        </div>
+                        </button>
+                    </div>
+                <p class="level-instruction">Select Difficulty</p>
+            </div>
+        </div>
+
+        <!-- Game Page -->
+        <div class="page hidden" id="gamePage">
+            <div class="game-top-bar">
+                <button class="back-btn" id="gameBackBtn"><i class="fas fa-home"></i> Menu</button>
+                <div class="game-stats">
+                    <div class="stat">
+                        <span class="stat-icon"><i class="fas fa-shoe-prints"></i></span>
+                        <span class="stat-value" id="moveCount">0</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-icon"><i class="fas fa-stopwatch"></i></span>
+                        <span class="stat-value" id="timer">00:00</span>
+                    </div>
+                </div>
+                <button class="icon-btn" id="pauseBtn" title="Pause" aria-label="Pause"><i class="fas fa-pause"></i></button>
+            </div>
+
+            <div class="game-content">
+                <div class="puzzle-wrapper">
+                    <div class="puzzle-container" id="puzzleContainer"></div>
+                </div>
+                <div class="game-actions">
+                    <button class="action-btn" id="toggleReferenceBtn">
+                        <i class="fas fa-eye"></i> Reference
+                    </button>
+                    <button class="action-btn" id="restartBtn">
+                        <i class="fas fa-redo"></i> Restart
+                    </button>
+                </div>
+            </div>
+
+            <div class="reference-panel hidden" id="referencePanel">
+                <div class="reference-header">
+                    <h3>Reference Image</h3>
+                    <button class="close-btn" id="closeReference"><i class="fas fa-times"></i></button>
+                </div>
+                <div class="reference-content">
+                    <img id="referenceImg" src="" alt="Reference">
+                </div>
+            </div>
+        </div>
+
+        <!-- Settings Page -->
+        <div class="page hidden" id="settingsPage">
+            <div class="page-header">
+                <button class="back-btn" id="settingsBackBtn"><i class="fas fa-arrow-left"></i> Back</button>
+            </div>
+            <div class="settings-content">
+                <div class="settings-section">
+                    <h3><i class="fas fa-images"></i> Image Gallery</h3>
+                    <p class="section-desc">Manage your puzzle images</p>
+
+                    <div class="upload-area" id="uploadArea">
+                        <input type="file" id="imageInput" accept="image/*" multiple hidden>
+                        <label for="imageInput" class="upload-label">
+                            <div class="upload-icon"><i class="fas fa-cloud-upload-alt"></i></div>
+                            <p>Add Images</p>
+                            <p class="upload-hint">Click or drag & drop</p>
+                        </label>
+                    </div>
+
+                    <div class="image-gallery" id="imageGallery"></div>
+                    <p class="image-count" id="imageCount">0 images</p>
+
+                    <button class="settings-btn danger" id="clearAllBtn">
+                        <span><i class="fas fa-trash-alt"></i></span>
+                        Clear All Images
+                    </button>
+                </div>
+
+                <div class="settings-section">
+                    <h3><i class="fas fa-gamepad"></i> Game Preferences</h3>
+                    <div class="settings-item">
+                        <label class="settings-label">Sound Effects</label>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="soundToggle" checked>
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Win Modal -->
+        <div class="modal hidden" id="winModal">
+            <div class="modal-content win-modal">
+                <div class="win-animation"><i class="fas fa-trophy"></i></div>
+                <h2>Puzzle Solved!</h2>
+                <p class="win-message">Great job completing the puzzle</p>
+
+                <div class="win-stats">
+                    <div class="win-stat">
+                        <span class="win-stat-icon"><i class="fas fa-shoe-prints"></i></span>
+                        <span class="win-stat-value" id="finalMoves">0</span>
+                        <span class="win-stat-label">Moves</span>
+                    </div>
+                    <div class="win-stat">
+                        <span class="win-stat-icon"><i class="fas fa-stopwatch"></i></span>
+                        <span class="win-stat-value" id="finalTime">00:00</span>
+                        <span class="win-stat-label">Time</span>
+                    </div>
+                    <div class="win-stat">
+                        <span class="win-stat-icon"><i class="fas fa-bullseye"></i></span>
+                        <span class="win-stat-value" id="finalDifficulty">Easy</span>
+                        <span class="win-stat-label">Level</span>
+                    </div>
+                </div>
+
+                <div id="highScoreDisplay"></div>
+
+                <div class="modal-actions">
+                    <button class="modal-btn primary" id="playAgainBtn">
+                        <span><i class="fas fa-redo"></i></span> Play Again
+                    </button>
+                    <button class="modal-btn secondary" id="backToMenuBtn">
+                        <span><i class="fas fa-home"></i></span> Menu
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Image Crop Modal -->
+        <div class="modal hidden" id="cropModal">
+            <div class="modal-content crop-modal">
+                <h2>Crop Puzzle Image</h2>
+                <p>Drag the image to choose the square, then adjust the zoom.</p>
+                <canvas id="cropCanvas" width="600" height="600" aria-label="Image crop preview"></canvas>
+                <label class="crop-zoom-label" for="cropZoom">Zoom</label>
+                <input id="cropZoom" class="crop-zoom" type="range" min="1" max="3" step="0.01" value="1">
+                <div class="modal-actions">
+                    <button class="modal-btn secondary" id="cancelCropBtn">Cancel</button>
+                    <button class="modal-btn primary" id="applyCropBtn">Use This Crop</button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
